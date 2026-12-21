@@ -1,0 +1,4 @@
+# Local server configs / secrets
+config/db.php.local
+*.log
+login_attempts.log
